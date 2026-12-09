@@ -5,7 +5,7 @@ Subject: [PATCH] Barrels and enderchests 6 rows
 
 
 diff --git a/src/main/java/org/bukkit/craftbukkit/inventory/CraftContainer.java b/src/main/java/org/bukkit/craftbukkit/inventory/CraftContainer.java
-index 2f41a92465b9da28e026297cc3528898bb1c8412..ba11b4d613b29d7a58361e21a13f5506059ce184 100644
+index 2f41a92465b9da28e026297cc3528898bb1c8412..d8fc3fcb82d29013ccf0f4407ee1211b22b615e5 100644
 --- a/src/main/java/org/bukkit/craftbukkit/inventory/CraftContainer.java
 +++ b/src/main/java/org/bukkit/craftbukkit/inventory/CraftContainer.java
 @@ -114,6 +114,12 @@ public class CraftContainer extends AbstractContainerMenu {
@@ -65,13 +65,17 @@ index 2f41a92465b9da28e026297cc3528898bb1c8412..ba11b4d613b29d7a58361e21a13f5506
      private void setupSlots(Container top, net.minecraft.world.entity.player.Inventory bottom, Player entityhuman) {
          int windowId = -1;
          switch (this.cachedType) {
-@@ -148,8 +191,20 @@ public class CraftContainer extends AbstractContainerMenu {
+@@ -148,8 +191,24 @@ public class CraftContainer extends AbstractContainerMenu {
              case PLAYER:
              case CHEST:
              case ENDER_CHEST:
 +                // Purpur start - Barrels and enderchests 6 rows
-+                final int enderChestRows = enderChestPermissionRows(top);
-+                this.delegate = new ChestMenu(enderChestRows > 0 ? chestMenuType(enderChestRows) : (org.purpurmc.purpur.PurpurConfig.enderChestSixRows ? net.minecraft.world.inventory.MenuType.GENERIC_9x6 : net.minecraft.world.inventory.MenuType.GENERIC_9x3), windowId, bottom, top, enderChestRows > 0 ? enderChestRows : top.getContainerSize() / 9);
++                final int permissionRows = enderChestPermissionRows(top);
++                if (permissionRows > 0) {
++                    this.delegate = new ChestMenu(chestMenuType(permissionRows), windowId, bottom, top, permissionRows);
++                    break;
++                }
++                this.delegate = new ChestMenu(org.purpurmc.purpur.PurpurConfig.enderChestSixRows ? net.minecraft.world.inventory.MenuType.GENERIC_9x6 : net.minecraft.world.inventory.MenuType.GENERIC_9x3, windowId, bottom, top, top.getContainerSize() / 9);
 +                break;
              case BARREL:
 -                this.delegate = new ChestMenu(net.minecraft.world.inventory.MenuType.GENERIC_9x3, windowId, bottom, top, top.getContainerSize() / 9);
